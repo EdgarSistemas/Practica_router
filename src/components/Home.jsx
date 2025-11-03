@@ -1,7 +1,10 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
 
-const Home = ({ isAuthenticated, user }) => {
+const Home = () => {
+  const { isAuthenticated, user } = useAuth();
+
   return (
     <div className="row justify-content-center">
       <div className="col-md-8 text-center">
@@ -11,7 +14,7 @@ const Home = ({ isAuthenticated, user }) => {
             Esta es una aplicación de ejemplo con React y .NET Framework
           </p>
           <hr className="my-4" />
-          {/* !isAuthenticated significa que: el usuario no ha iniciado sesión */}
+          
           {!isAuthenticated ? (
             <div>
               <p>¿Tienes una cuenta? Inicia sesión. ¿No la tienes? Regístrate</p>
@@ -24,9 +27,8 @@ const Home = ({ isAuthenticated, user }) => {
                 </Link>
               </div>
             </div>
-           
           ) : (
-          <div>
+            <div>
               <p className="text-success">
                 ¡Has iniciado sesión correctamente!
               </p>

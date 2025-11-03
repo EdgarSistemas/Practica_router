@@ -1,11 +1,13 @@
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
 
-const Layout = ({ children, isAuthenticated, user, onLogout }) => {
+const Layout = ({ children }) => {
+  const { isAuthenticated, user, logout } = useAuth();
   const navigate = useNavigate();
 
   const handleLogout = () => {
-    onLogout();
+    logout();
     navigate('/');
   };
 
@@ -14,7 +16,7 @@ const Layout = ({ children, isAuthenticated, user, onLogout }) => {
       <nav className="navbar navbar-expand-lg navbar-dark bg-primary">
         <div className="container">
           <Link className="navbar-brand" to="/">
-            Practica React ROUTER
+            Mi App
           </Link>
           
           <div className="navbar-nav ms-auto">
